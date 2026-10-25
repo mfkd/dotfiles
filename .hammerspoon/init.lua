@@ -213,7 +213,7 @@ local function quitAllRegularApps()
 	end
 end
 
-bindHotkey("X", "Quit all regular apps", quitAllRegularApps)
+bindHotkey("Q", "Quit all regular apps", quitAllRegularApps)
 bindHotkey("return", "Toggle window size", toggleWindowSize)
 bindHotkey("D", "Switch audio output", cycleAudioOutput)
 bindHotkey("\\", "Reload Hammerspoon config", hs.reload)
