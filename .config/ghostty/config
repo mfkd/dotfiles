@@ -2,7 +2,7 @@
 theme = dark:Catppuccin Mocha,light:Catppuccin Latte
 
 # Shell
-command = /opt/homebrew/bin/fish --login --interactive
+command = /opt/homebrew/bin/fish
 
 # Selection
 copy-on-select = clipboard
