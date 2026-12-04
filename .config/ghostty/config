@@ -12,6 +12,7 @@ copy-on-select = clipboard
 # Restore this setting once an update fixes it.
 macos-titlebar-style = tabs
 macos-option-as-alt = left
+macos-window-buttons = hidden
 
 # Keybindings
 keybind = cmd+opt+t=prompt_tab_title
