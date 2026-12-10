@@ -200,6 +200,20 @@ local function toggleWindowSize()
 end
 
 -- Special actions
+local quitExclusions = {
+	["com.apple.finder"] = true,
+	["org.hammerspoon.Hammerspoon"] = true,
+}
+
+local function quitAllRegularApps()
+	for _, app in ipairs(hs.application.runningApplications()) do
+		if app:kind() == 1 and not quitExclusions[app:bundleID()] then
+			app:kill()
+		end
+	end
+end
+
+bindHotkey("Q", "Quit all regular apps", quitAllRegularApps)
 bindHotkey("return", "Toggle window size", toggleWindowSize)
 bindHotkey("D", "Switch audio output", cycleAudioOutput)
 bindHotkey("\\", "Reload Hammerspoon config", hs.reload)
