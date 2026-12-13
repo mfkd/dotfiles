@@ -31,6 +31,7 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.scrolloff = 10
+vim.o.scrolloffpad = 1 -- Keep the cursor centered at the end of the file too.
 vim.o.confirm = true
 
 vim.filetype.add {
