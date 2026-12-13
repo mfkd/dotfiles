@@ -38,8 +38,6 @@ vim.filetype.add {
 }
 
 -- Keymaps and autocommands
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
 vim.diagnostic.config {
   update_in_insert = false,
   severity_sort = true,
@@ -64,6 +62,18 @@ vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left wind
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+-- <C-l> is used for window navigation, so move CTRL-L's default behavior to <C-c>.
+-- See `:help CTRL-L-default`
+vim.keymap.set(
+  'n',
+  '<C-c>',
+  '<Cmd>nohlsearch'
+    .. '<Bar>diffupdate'
+    .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+    .. '<Bar>normal! <C-L><C-c><CR>',
+  { desc = 'Clear pending command and search highlighting, update diffs, remove multicursors' }
+)
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
