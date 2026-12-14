@@ -5,6 +5,7 @@ local hyper = { "ctrl", "alt", "cmd", "shift" }
 -- such as "Visual Studio Code.app" reporting itself as "Code".
 local apps = {
 	[","] = { name = "System Settings", bundleID = "com.apple.systempreferences" },
+	["0"] = { name = "Transmission", bundleID = "org.m0k.transmission" },
 	A = { name = "Activity Monitor", bundleID = "com.apple.ActivityMonitor" },
 	B = { name = "Safari", bundleID = "com.apple.Safari" },
 	C = { name = "Google Chrome", bundleID = "com.google.Chrome" },
