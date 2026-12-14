@@ -245,6 +245,9 @@ require('mini.ai').setup {
   mappings = {
     around_next = 'aa',
     inside_next = 'ii',
+    -- Free `al`/`il` for Nvim's built-in buffer/line textobjects. See `:help MiniAi-default-al-il`
+    around_last = 'aL',
+    inside_last = 'iL',
   },
   n_lines = 500,
 }
